@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       version="1.0"
+       class="in-text"
+       default-locale="en-US">
+  <info>
+    <title>Chicago 18 Numbered (Custom)</title>
+    <id>http://www.zotero.org/styles/chicago-18-numbered-custom</id>
+    <link href="http://www.zotero.org/styles/chicago-18-numbered-custom" rel="self"/>
+    <category citation-format="numeric"/>
+    <summary>Custom numbered adaptation with bracketed in-text citations and a bibliography ordered by first citation.</summary>
+    <updated>2026-12-16T00:00:00+00:00</updated>
+  </info>
+
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="always"/>
+      <substitute>
+        <names variable="editor"><name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="always"/></names>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="issued">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="title">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <text variable="title" quotes="true"/>
+      </if>
+      <else-if type="chapter paper-conference entry-encyclopedia entry-dictionary" match="any">
+        <text variable="title" quotes="true"/>
+      </else-if>
+      <else>
+        <text variable="title" font-style="italic"/>
+      </else>
+    </choose>
+  </macro>
+
+  <citation>
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <bibliography second-field-align="flush">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="] "/>
+      <choose>
+        <if type="article-journal article-magazine article-newspaper" match="any">
+          <group delimiter=". ">
+            <text macro="author"/>
+            <text macro="title"/>
+            <group delimiter=" ">
+              <text variable="container-title" font-style="italic"/>
+              <text variable="volume"/>
+            </group>
+            <group delimiter=" ">
+              <text variable="issue" prefix="no. "/>
+              <text variable="page" prefix=": "/>
+            </group>
+            <text macro="issued"/>
+          </group>
+          <text variable="DOI" prefix=". https://doi.org/"/>
+          <text variable="URL" prefix=". "/>
+        </if>
+        <else>
+          <group delimiter=". ">
+            <text macro="author"/>
+            <text macro="issued"/>
+            <text macro="title"/>
+            <text variable="publisher"/>
+            <text variable="publisher-place"/>
+          </group>
+          <text variable="DOI" prefix=". https://doi.org/"/>
+          <text variable="URL" prefix=". "/>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
